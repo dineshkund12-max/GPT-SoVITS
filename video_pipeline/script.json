@@ -1,0 +1,29 @@
+{
+  "title": "AI Se Videos Banao — Step by Step",
+  "resolution": [1280, 720],
+  "fps": 24,
+  "rate": 160,
+  "voice": "inc/hi",
+  "music": "video_pipeline/assets/music.wav",
+  "music_volume": 0.10,
+  "segments": [
+    {
+      "heading": "Kya aap jante ho?",
+      "text": "Aap kisi bhi idea ko ek complete video mein badal sakte ho, bina camera ke.",
+      "narration": "Kya aap jante ho? Aap kisi bhi idea ko ek complete video mein badal sakte ho, bina camera ke.",
+      "image": "video_pipeline/images/scene0.jpg"
+    },
+    {
+      "heading": "Sirf 3 Steps",
+      "text": "Script likho, AI se voice generate karo, aur images ke saath video export karo.",
+      "narration": "Sirf teen steps. Script likho, AI se voice generate karo, aur images ke saath video export karo.",
+      "image": "video_pipeline/images/scene1.jpg"
+    },
+    {
+      "heading": "Aaj Hi Shuru Karo",
+      "text": "Ye poora pipeline aapke GitHub repo mein ready hai. Subscribe karna mat bhoolna!",
+      "narration": "Ye poora pipeline aapke GitHub repo mein ready hai. Subscribe karna mat bhoolna!",
+      "image": "video_pipeline/images/scene2.jpg"
+    }
+  ]
+}

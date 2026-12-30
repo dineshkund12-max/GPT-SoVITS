@@ -1,0 +1,110 @@
+# 🎬 AI Video Pipeline (GPT-SoVITS + MoviePy)
+
+Write a script as JSON → get a finished MP4 with voiceover, subtitles, headings,
+animated backgrounds and soft background music.
+
+```
+script.json ─► voiceover (GPT-SoVITS / espeak-ng) ─► slideshow + subtitles ─► MP4
+```
+
+## One-time setup
+
+```bash
+python3 -m venv /home/user/videoenv
+/home/user/videoenv/bin/pip install moviepy imageio-ffmpeg pillow pyttsx3 espeakng-loader numpy
+```
+
+> `ffmpeg` and `espeak-ng` come bundled with the pip packages (`imageio-ffmpeg`,
+> `espeakng-loader`) — no system install / sudo needed.
+
+## Make a video (2 commands)
+
+```bash
+# 1. (optional) soft ambient background music
+/home/user/videoenv/bin/python video_pipeline/make_music.py -o video_pipeline/assets/music.wav -d 30
+
+# 2. build the video from a script
+/home/user/videoenv/bin/python video_pipeline/make_video.py video_pipeline/script.json -o output/demo_video.mp4
+```
+
+## script.json format
+
+```jsonc
+{
+  "title": "Video ka Title",
+  "resolution": [1280, 720],        // 1920x1080 for Full HD; [1080,1920] for Shorts
+  "fps": 24,
+  "rate": 160,                      // espeak speech speed (words/min)
+  "voice": "inc/hi",                // espeak voice: inc/hi (Hindi), gmw/en-us, sit/cmn...
+  "music": "video_pipeline/assets/music.wav",
+  "music_volume": 0.10,
+
+  "backend": "gpt_sovits",          // "espeak" (default) or "gpt_sovits"
+  "gsv": {                          // only needed for the gpt_sovits backend
+    "api_url": "http://127.0.0.1:9880/tts",
+    "ref_audio_path": "refs/my_voice.wav",   // 5–10s reference sample
+    "prompt_text": "reference audio ka text",
+    "prompt_lang": "zh",
+    "text_lang": "zh"
+  },
+
+  "segments": [
+    {
+      "heading": "Bada Heading",
+      "text": "Subtitle jo screen par dikhega.",
+      "narration": "Voice jo bolegi (optional, default = text).",
+      "image": "images/scene1.jpg"   // optional: AI image / photo background
+    }
+  ]
+}
+```
+
+- **No `image`?** A pretty animated gradient background is generated automatically
+  with a slow Ken Burns zoom.
+- **`image` provided?** It is center-cropped to fill the frame (16:9 for YouTube,
+  9:16 for Shorts).
+- **Segments** are cross-faded together; each segment's duration follows its
+  voiceover automatically.
+
+## Two TTS backends
+
+| Backend | Needs | Quality |
+|---|---|---|
+| `espeak` (default) | nothing (bundled) | robotic, instant, works offline |
+| `gpt_sovits` | GPT-SoVITS server on a GPU machine | near-human, voice cloning |
+
+### Running GPT-SoVITS api_v2 (for voice cloning)
+
+This repo is GPT-SoVITS itself. On a **GPU machine** (not this sandbox — it has
+no GPU and no downloaded models), with models installed:
+
+```bash
+python api_v2.py -a 0.0.0.0 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml
+```
+
+Then point `gsv.api_url` at it (e.g. `http://<gpu-host>:9880/tts`) and set
+`"backend": "gpt_sovits"` in `script.json`. A 5–10 second clean reference wav
+gives zero-shot cloning; 1 minute of data can be fine-tuned for better quality.
+
+## Using AI-generated images
+
+Generate scene images (e.g. with the image tool) into `images/` and reference
+them in `segments[].image`:
+
+```jsonc
+{ "heading": "...", "text": "...", "image": "images/scene1.jpg" }
+```
+
+Any JPEG/PNG works; it gets auto-cropped + resized to the frame.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `make_video.py` | Main builder: script.json → MP4 |
+| `tts.py` | espeak-ng voiceover (bundled, offline) |
+| `gpt_sovits.py` | GPT-SoVITS api_v2 client (voice cloning) |
+| `make_music.py` | Generates ambient background music |
+| `script.json` | Demo script (Hindi/Hinglish) |
+| `assets/` | Generated music, etc. |
+| `build/` | Per-segment wavs + backgrounds (regenerated each run) |

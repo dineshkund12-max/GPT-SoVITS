@@ -193,3 +193,7 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+# video pipeline output
+output/
+video_pipeline/build/

@@ -1,0 +1,7 @@
+# Generated artifacts — safe to regenerate any time
+build/
+video_pipeline/build/
+output/
+*.mp4
+*.wav
+images/*_1280x720.jpg
