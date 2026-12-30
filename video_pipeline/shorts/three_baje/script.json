@@ -1,0 +1,55 @@
+{
+  "_project": "YouTube Shorts — Hindi Horror — Ep 01",
+  "_title_yt": "रात 3 बजे मम्मी ने दरवाज़ा खटखटाया 😨 #shorts",
+  "_title_alt": "3 Baje Darwaze Par Dastak 😰 #horrorstories",
+  "_description_yt": "रात ठीक 3 बजे दरवाज़े पर दस्तक — पर मम्मी तो साथ सो रही थीं... 😰\n\nआपके साथ कभी ऐसा हुआ है? कमेंट में बताओ 👇\n\n#shorts #horrorstories #hindikahani #scarystories #darawnikahani",
+
+  "title": "रात 3 बजे की दस्तक",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "rate": 175,
+  "voice": "inc/hi",
+  "pause": 0.30,
+  "music": "auto",
+  "music_volume": 0.16,
+
+  "segments": [
+    {
+      "caption": "रात ठीक 3 बजे दरवाज़े पर दस्तक हुई। बाहर से मम्मी की आवाज़ आई — बेटा, दरवाज़ा खोल।",
+      "narration": "रात ठीक तीन बजे दरवाज़े पर दस्तक हुई। बाहर से मम्मी की आवाज़ आई — बेटा, दरवाज़ा खोल।",
+      "style": "Hook",
+      "image": "video_pipeline/shorts/three_baje/images/01_door.jpg"
+    },
+    {
+      "caption": "पर मम्मी तो मेरे साथ सो रही थीं।",
+      "narration": "पर मम्मी तो मेरे साथ सो रही थीं।",
+      "image": "video_pipeline/shorts/three_baje/images/02_bed_mother.jpg"
+    },
+    {
+      "caption": "आवाज़ फिर आई, रोती हुई — जल्दी खोल! तेरे पास जो लेटी है, वो मैं नहीं हूँ।",
+      "narration": "आवाज़ फिर आई, रोती हुई — जल्दी खोल! तेरे पास जो लेटी है, वो मैं नहीं हूँ।",
+      "image": "video_pipeline/shorts/three_baje/images/03_voice_crack.jpg"
+    },
+    {
+      "caption": "मैंने धीरे से बगल देखा। मम्मी की आँखें खुली थीं। वो मुस्कुरा रही थीं।",
+      "narration": "मैंने धीरे से बगल देखा। मम्मी की आँखें खुली थीं। वो मुस्कुरा रही थीं।",
+      "image": "video_pipeline/shorts/three_baje/images/04_smile.jpg"
+    },
+    {
+      "caption": "उन्होंने मेरा हाथ पकड़ा और फुसफुसाईं — मत खोल। बाहर वाली तुझे ले जाने आई है।",
+      "narration": "उन्होंने मेरा हाथ पकड़ा और फुसफुसाईं — मत खोल। बाहर वाली तुझे ले जाने आई है।",
+      "image": "video_pipeline/shorts/three_baje/images/05_whisper.jpg"
+    },
+    {
+      "caption": "सुबह मम्मी ने चाय देते हुए पूछा — रात दरवाज़ा किसने खोला था? मैंने कहा — मैंने नहीं खोला। मम्मी का चेहरा उतर गया — तो अंदर कौन आया?",
+      "narration": "सुबह मम्मी ने चाय देते हुए पूछा — रात दरवाज़ा किसने खोला था? मैंने कहा — मैंने नहीं खोला। मम्मी का चेहरा उतर गया — तो अंदर कौन आया?",
+      "image": "video_pipeline/shorts/three_baje/images/06_morning_tea.jpg"
+    },
+    {
+      "caption": "उस रात, ठीक तीन बजे, फिर दस्तक हुई।",
+      "narration": "उस रात, ठीक तीन बजे, फिर दस्तक हुई।",
+      "style": "Hook",
+      "image": "video_pipeline/shorts/three_baje/images/07_door_again.jpg"
+    }
+  ]
+}

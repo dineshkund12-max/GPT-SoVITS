@@ -97,14 +97,63 @@ them in `segments[].image`:
 
 Any JPEG/PNG works; it gets auto-cropped + resized to the frame.
 
+## 📱 Vertical YouTube Shorts (1080×1920)
+
+For Shorts use `make_shorts.py` instead — it renders Hindi (Devanagari) via
+libass/HarfBuzz (Pillow can't shape Devanagari without raqm), adds Ken Burns
+zoom on every scene, a dark drone music bed, and a title card.
+
+```bash
+/home/user/videoenv/bin/python video_pipeline/make_shorts.py \
+    video_pipeline/shorts/three_baje/script.json \
+    -o output/shorts/three_baje.mp4
+```
+
+### Shorts script.json format
+
+```jsonc
+{
+  "title": "रात 3 बजे की दस्तक",     // top title card, first ~3s only
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "rate": 175,                        // espeak speed (wpm)
+  "voice": "inc/hi",
+  "pause": 0.30,                      // silence between segments
+  "music": "auto",                    // "auto" | path to a wav
+  "music_volume": 0.16,
+  "segments": [
+    {
+      "caption": "screen par dikhne wala text",
+      "narration": "jo voice bolegi",
+      "style": "Hook",                // "Hook" (big) or "Caption" (normal)
+      "image": "path/to/scene.jpg"
+    }
+  ]
+}
+```
+
+**Layout rules baked in (measured):**
+- Caption 74px → max 28 chars/line, Hook 92px → max 23 chars/line, 3 lines max
+- Long captions auto-split into timed blocks (no word is ever dropped — if it
+  can't fit, the builder raises instead of truncating)
+- Captions sit at ~20% from bottom (above the Shorts UI zone)
+
+### Episode 01: रात 3 बजे की दस्तक
+
+Story, narration, publishing pack (title/description/hashtags) and the
+research notes are in `shorts/three_baje/PRODUCTION.md`.
+
 ## Files
 
 | File | What it does |
 |---|---|
-| `make_video.py` | Main builder: script.json → MP4 |
+| `make_video.py` | Horizontal video builder (1280×720; Pillow + moviepy) |
+| `make_shorts.py` | **Vertical Shorts builder** (1080×1920; ffmpeg + libass) |
 | `tts.py` | espeak-ng voiceover (bundled, offline) |
 | `gpt_sovits.py` | GPT-SoVITS api_v2 client (voice cloning) |
-| `make_music.py` | Generates ambient background music |
-| `script.json` | Demo script (Hindi/Hinglish) |
+| `make_music.py` | Generates ambient background music (long videos) |
+| `fonts/` | NotoSansDevanagari Bold/Regular (for libass subtitles) |
+| `shorts/` | Shorts projects (scripts, images, story notes) |
+| `script.json` | Demo script for the horizontal builder |
 | `assets/` | Generated music, etc. |
-| `build/` | Per-segment wavs + backgrounds (regenerated each run) |
+| `build/` `build_shorts/` | Per-segment wavs + intermediates (regenerated) |
